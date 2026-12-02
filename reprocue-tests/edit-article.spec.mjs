@@ -10,6 +10,7 @@ const article = {
 const user = { username: 'local-author', email: 'test@example.invalid', token: 'fixture', bio: '', image: '' };
 
 test('editing an existing article sends an update', async ({ page }, testInfo) => {
+  await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
   await page.addInitScript(() => localStorage.setItem('jwtToken', 'fixture'));
   await page.route(`${api}**`, async route => {
     const endpoint = route.request().url().slice(api.length);
