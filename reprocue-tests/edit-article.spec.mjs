@@ -42,7 +42,7 @@ test('editing an existing article sends an update', async ({ page }, testInfo) =
       await expect(request.method()).toBe('PUT');
     } finally {
       if (request.method() === 'POST') {
-        await page.getByText('Updates must use PUT', { exact: true }).waitFor();
+        await page.getByText('article Updates must use PUT', { exact: true }).waitFor();
       } else {
         await page.waitForURL('**/article/local-draft');
       }
