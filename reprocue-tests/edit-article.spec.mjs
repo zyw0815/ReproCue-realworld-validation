@@ -10,6 +10,7 @@ const article = {
 const user = { username: 'local-author', email: 'test@example.invalid', token: 'fixture', bio: '', image: '' };
 
 test('editing an existing article sends an update', async ({ page }, testInfo) => {
+  await page.route('**/*', route => route.request().resourceType() === 'font' ? route.abort() : route.continue());
   await page.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
   await page.addInitScript(() => localStorage.setItem('jwtToken', 'fixture'));
   await page.route(`${api}**`, async route => {
@@ -47,7 +48,7 @@ test('editing an existing article sends an update', async ({ page }, testInfo) =
       } else {
         await page.waitForURL('**/article/local-draft');
       }
-      const image = { body: await page.screenshot({ timeout: 2_000 }), contentType: 'image/png' };
+      const image = { body: await page.screenshot({ timeout: 10_000, animations: 'disabled' }), contentType: 'image/png' };
       await step.attach('reprocue-step', image);
       await testInfo.attach('reprocue-checkpoint', image);
     }
